@@ -38,3 +38,7 @@ def test_bug3_parse_amount_with_comma():
 
 def test_bug4_discount_slab_boundaries():
     assert [billing.discount_percent(x) for x in (4999, 5000, 19999, 20000)] == [0, 5, 5, 10]
+
+def test_bug5_add_line_default_list_not_shared():
+    billing.add_line("Parcel VPS1001", 100)
+    assert billing.add_line("Parcel VPS1002", 90) == [{"description": "Parcel VPS1002", "amount": 90}]
