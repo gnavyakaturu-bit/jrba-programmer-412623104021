@@ -42,3 +42,9 @@ def test_bug4_discount_slab_boundaries():
 def test_bug5_add_line_default_list_not_shared():
     billing.add_line("Parcel VPS1001", 100)
     assert billing.add_line("Parcel VPS1002", 90) == [{"description": "Parcel VPS1002", "amount": 90}]
+
+def test_bug6_invoice_total_counts_first_line():
+    assert billing.invoice_total([{"amount": 3000}, {"amount": 2500}]) == {
+        "subtotal": 5500, "discount": 275, "gst": 940, "total": 6165}
+    assert billing.invoice_total([{"amount": 4000}])["total"] == 4720
+    assert billing.invoice_total([]) == {"subtotal": 0, "discount": 0, "gst": 0, "total": 0}
