@@ -35,3 +35,6 @@ def test_bug2_chargeable_weight_takes_higher():
 def test_bug3_parse_amount_with_comma():
     assert billing.parse_amount("Rs 1,250") == 1250
     assert billing.parse_amount(" 980 ") == 980
+
+def test_bug4_discount_slab_boundaries():
+    assert [billing.discount_percent(x) for x in (4999, 5000, 19999, 20000)] == [0, 5, 5, 10]
